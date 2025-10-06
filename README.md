@@ -1,105 +1,112 @@
-<a href="https://demo-nextjs-with-supabase.vercel.app/">
-  <img alt="Next.js and Supabase Starter Kit - the fastest way to build apps with Next.js and Supabase" src="https://demo-nextjs-with-supabase.vercel.app/opengraph-image.png">
-  <h1 align="center">Next.js and Supabase Starter Kit</h1>
-</a>
+<h1 align="center">nextrae — Blog con Next.js</h1>
+
+Blog minimalista y rápido construido con Next.js, TypeScript y Tailwind CSS. Incluye componentes accesibles con shadcn/ui, configuración de ESLint/Prettier y soporte opcional para autenticación con Supabase.
 
 <p align="center">
- The fastest way to build apps with Next.js and Supabase
-</p>
-
-<p align="center">
-  <a href="#features"><strong>Features</strong></a> ·
-  <a href="#demo"><strong>Demo</strong></a> ·
-  <a href="#deploy-to-vercel"><strong>Deploy to Vercel</strong></a> ·
-  <a href="#clone-and-run-locally"><strong>Clone and run locally</strong></a> ·
-  <a href="#feedback-and-issues"><strong>Feedback and issues</strong></a>
-  <a href="#more-supabase-examples"><strong>More Examples</strong></a>
+  <a href="#caracteristicas"><strong>Características</strong></a> ·
+  <a href="#requisitos"><strong>Requisitos</strong></a> ·
+  <a href="#instalacion"><strong>Instalación</strong></a> ·
+  <a href="#configuracion"><strong>Configuración</strong></a> ·
+  <a href="#scripts"><strong>Scripts</strong></a> ·
+  <a href="#estructura-del-proyecto"><strong>Estructura</strong></a> ·
+  <a href="#desarrollo"><strong>Desarrollo</strong></a> ·
+  <a href="#despliegue"><strong>Despliegue</strong></a> ·
+  <a href="#resolucion-de-problemas"><strong>Resolución de problemas</strong></a>
 </p>
 <br/>
 
-## Features
+## Características
 
-- Works across the entire [Next.js](https://nextjs.org) stack
-  - App Router
-  - Pages Router
-  - Middleware
-  - Client
-  - Server
-  - It just works!
-- supabase-ssr. A package to configure Supabase Auth to use cookies
-- Password-based authentication block installed via the [Supabase UI Library](https://supabase.com/ui/docs/nextjs/password-based-auth)
-- Styling with [Tailwind CSS](https://tailwindcss.com)
-- Components with [shadcn/ui](https://ui.shadcn.com/)
-- Optional deployment with [Supabase Vercel Integration and Vercel deploy](#deploy-your-own)
-  - Environment variables automatically assigned to Vercel project
+- Next.js 15 con App Router y TypeScript.
+- Estilos con Tailwind CSS v4 y diseño responsive.
+- Componentes reutilizables con [shadcn/ui](https://ui.shadcn.com/).
+- Modo claro/oscuro con `next-themes`.
+- ESLint 9 + Prettier ya configurados.
+- Importación de rutas con alias `@/*`.
+- Integración opcional con Supabase (SSR) para autenticación.
 
-## Demo
+## Requisitos
 
-You can view a fully working demo at [demo-nextjs-with-supabase.vercel.app](https://demo-nextjs-with-supabase.vercel.app/).
+- Node.js 18 o superior.
+- npm o pnpm.
 
-## Deploy to Vercel
+## Instalación
 
-Vercel deployment will guide you through creating a Supabase account and project.
+```bash
+git clone <URL_DE_TU_REPOSITORIO> nextrae
+cd nextrae
+npm install
+```
 
-After installation of the Supabase integration, all relevant environment variables will be assigned to the project so the deployment is fully functioning.
+## Configuración
 
-[![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2Fvercel%2Fnext.js%2Ftree%2Fcanary%2Fexamples%2Fwith-supabase&project-name=nextjs-with-supabase&repository-name=nextjs-with-supabase&demo-title=nextjs-with-supabase&demo-description=This+starter+configures+Supabase+Auth+to+use+cookies%2C+making+the+user%27s+session+available+throughout+the+entire+Next.js+app+-+Client+Components%2C+Server+Components%2C+Route+Handlers%2C+Server+Actions+and+Middleware.&demo-url=https%3A%2F%2Fdemo-nextjs-with-supabase.vercel.app%2F&external-id=https%3A%2F%2Fgithub.com%2Fvercel%2Fnext.js%2Ftree%2Fcanary%2Fexamples%2Fwith-supabase&demo-image=https%3A%2F%2Fdemo-nextjs-with-supabase.vercel.app%2Fopengraph-image.png)
+1) Copia el archivo de entorno y ajusta las variables necesarias:
 
-The above will also clone the Starter kit to your GitHub, you can clone that locally and develop locally.
+```bash
+cp .env.example .env.local
+```
 
-If you wish to just develop locally and not deploy to Vercel, [follow the steps below](#clone-and-run-locally).
+Variables relevantes (opcional si usas Supabase):
 
-## Clone and run locally
+```
+NEXT_PUBLIC_SUPABASE_URL=tu_url_de_supabase
+NEXT_PUBLIC_SUPABASE_ANON_KEY=tu_anon_key_de_supabase
+```
 
-1. You'll first need a Supabase project which can be made [via the Supabase dashboard](https://database.new)
+2) Ajusta preferencias del proyecto si lo deseas:
 
-2. Create a Next.js app using the Supabase Starter template npx command
+- Linter/formatter: revisa `eslint.config.mjs` y `.prettierrc.json`.
+- Tipos/paths: revisa `tsconfig.json`.
 
-   ```bash
-   npx create-next-app --example with-supabase with-supabase-app
-   ```
+## Scripts
 
-   ```bash
-   yarn create next-app --example with-supabase with-supabase-app
-   ```
+- `npm run dev`: Inicia el servidor de desarrollo en `http://localhost:3000`.
+- `npm run build`: Genera el build de producción.
+- `npm run start`: Inicia la app en modo producción.
+- `npm run lint`: Ejecuta ESLint.
 
-   ```bash
-   pnpm create next-app --example with-supabase with-supabase-app
-   ```
+## Estructura del proyecto
 
-3. Use `cd` to change into the app's directory
+```
+├─ app/                 # Rutas y páginas (App Router)
+├─ components/          # Componentes UI (incluye shadcn/ui)
+├─ lib/                 # Utilidades (ej: Supabase SSR)
+├─ public/              # Archivos estáticos
+├─ .vscode/             # Configuración recomendada del editor
+├─ eslint.config.mjs    # Configuración ESLint (flat config)
+├─ postcss.config.mjs   # Configuración PostCSS
+├─ tailwind.config.ts   # Configuración Tailwind CSS
+├─ tsconfig.json        # Configuración TypeScript
+└─ README.md
+```
 
-   ```bash
-   cd with-supabase-app
-   ```
+## Desarrollo
 
-4. Rename `.env.example` to `.env.local` and update the following:
+```bash
+npm run dev
+```
 
-   ```
-   NEXT_PUBLIC_SUPABASE_URL=[INSERT SUPABASE PROJECT URL]
-   NEXT_PUBLIC_SUPABASE_ANON_KEY=[INSERT SUPABASE PROJECT API ANON KEY]
-   ```
+Accede a `http://localhost:3000`.
 
-   Both `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_ANON_KEY` can be found in [your Supabase project's API settings](https://supabase.com/dashboard/project/_?showConnect=true)
+### Lint y formato
 
-5. You can now run the Next.js local development server:
+- ESLint está configurado con reglas para TypeScript y Next.js.
+- Prettier se usa como formateador. En VS Code, se recomienda habilitar "Format on Save".
 
-   ```bash
-   npm run dev
-   ```
+## Despliegue
 
-   The starter kit should now be running on [localhost:3000](http://localhost:3000/).
+La forma más sencilla es con [Vercel](https://vercel.com/):
 
-6. This template comes with the default shadcn/ui style initialized. If you instead want other ui.shadcn styles, delete `components.json` and [re-install shadcn/ui](https://ui.shadcn.com/docs/installation/next)
+1. Crea un nuevo proyecto y conecta este repo.
+2. Configura las variables de entorno (si usas Supabase).
+3. Despliega. Vercel detectará Next.js automáticamente.
 
-> Check out [the docs for Local Development](https://supabase.com/docs/guides/getting-started/local-development) to also run Supabase locally.
+## Resolución de problemas
 
-## Feedback and issues
+- Si el build falla por ESLint: asegúrate de tener instalados los plugins configurados en `eslint.config.mjs`.
+- Si usas Supabase y no carga: verifica `NEXT_PUBLIC_SUPABASE_URL` y `NEXT_PUBLIC_SUPABASE_ANON_KEY` en `.env.local`.
+- Si Tailwind no aplica estilos: confirma que `app/globals.css` importa las directivas de Tailwind y que `tailwind.config.ts` apunta a tus rutas de contenido.
 
-Please file feedback and issues over on the [Supabase GitHub org](https://github.com/supabase/supabase/issues/new/choose).
+---
 
-## More Supabase examples
-
-- [Next.js Subscription Payments Starter](https://github.com/vercel/nextjs-subscription-payments)
-- [Cookie-based Auth and the Next.js 13 App Router (free course)](https://youtube.com/playlist?list=PL5S4mPUpp4OtMhpnp93EFSo42iQ40XjbF)
-- [Supabase Auth and the Next.js App Router](https://github.com/supabase/supabase/tree/master/examples/auth/nextjs)
+Hecho con ❤️ para el blog "nextrae".
