@@ -1,4 +1,4 @@
-@import 'tailwindcss';
+@import "tailwindcss";
 
 @plugin 'tailwindcss-animate';
 
@@ -42,6 +42,41 @@
   --radius-lg: var(--radius);
   --radius-md: calc(var(--radius) - 2px);
   --radius-sm: calc(var(--radius) - 4px);
+
+  /* Palette aliases so we can use e.g. text-grey-60, bg-yellow-55 */
+  /* Absolute */
+  --color-white: var(--white);
+  --color-black: var(--black);
+
+  /* Yellow shades */
+  --color-yellow-55: var(--yellow-55);
+  --color-yellow-60: var(--yellow-60);
+  --color-yellow-70: var(--yellow-70);
+  --color-yellow-80: var(--yellow-80);
+  --color-yellow-90: var(--yellow-90);
+  --color-yellow-95: var(--yellow-95);
+  --color-yellow-97: var(--yellow-97);
+  --color-yellow-99: var(--yellow-99);
+
+  /* Dark shades */
+  --color-dark-08: var(--dark-08);
+  --color-dark-10: var(--dark-10);
+  --color-dark-15: var(--dark-15);
+  --color-dark-20: var(--dark-20);
+  --color-dark-25: var(--dark-25);
+  --color-dark-30: var(--dark-30);
+  --color-dark-35: var(--dark-35);
+  --color-dark-40: var(--dark-40);
+
+  /* Grey shades */
+  --color-grey-50: var(--grey-50);
+  --color-grey-60: var(--grey-60);
+  --color-grey-70: var(--grey-70);
+  --color-grey-80: var(--grey-80);
+  --color-grey-90: var(--grey-90);
+  --color-grey-95: var(--grey-95);
+  --color-grey-97: var(--grey-97);
+  --color-grey-99: var(--grey-99);
 }
 
 /*
@@ -64,52 +99,117 @@
 
 @layer base {
   :root {
-    --background: 0 0% 100%;
-    --foreground: 0 0% 3.9%;
+    /* Light theme: Absolute white background, gray foreground, yellow as primary */
+    --background: 0 0% 100%; /* #FFFFFF */
+    --foreground: 0 0% 10%; /* near black for readability */
+
     --card: 0 0% 100%;
-    --card-foreground: 0 0% 3.9%;
+    --card-foreground: 0 0% 10%;
+
     --popover: 0 0% 100%;
-    --popover-foreground: 0 0% 3.9%;
-    --primary: 0 0% 9%;
-    --primary-foreground: 0 0% 98%;
-    --secondary: 0 0% 96.1%;
-    --secondary-foreground: 0 0% 9%;
-    --muted: 0 0% 96.1%;
-    --muted-foreground: 0 0% 45.1%;
-    --accent: 0 0% 96.1%;
-    --accent-foreground: 0 0% 9%;
-    --destructive: 0 84.2% 60.2%;
+    --popover-foreground: 0 0% 10%;
+
+    --primary: 48 100% 55%; /* ~ #FFD11A (Yellow 55) */
+    --primary-foreground: 0 0% 10%; /* dark text on yellow */
+
+    --secondary: 0 0% 95%; /* Gray 95 #F1F1F3-ish */
+    --secondary-foreground: 0 0% 15%;
+
+    --muted: 0 0% 95%; /* subtle backgrounds */
+    --muted-foreground: 0 0% 40%;
+
+    --accent: 48 100% 95%; /* light yellow accent (~Yellow 95) */
+    --accent-foreground: 0 0% 15%;
+
+    --destructive: 0 84% 60%;
     --destructive-foreground: 0 0% 98%;
-    --border: 0 0% 89.8%;
-    --input: 0 0% 89.8%;
-    --ring: 0 0% 3.9%;
+
+    --border: 0 0% 90%; /* Gray 90 #E4E4E7 */
+    --input: 0 0% 90%;
+    --ring: 48 100% 55%; /* use primary for ring */
+
+    /* charts keep defaults */
     --chart-1: 12 76% 61%;
     --chart-2: 173 58% 39%;
     --chart-3: 197 37% 24%;
     --chart-4: 43 74% 66%;
     --chart-5: 27 87% 67%;
     --radius: 0.5rem;
+
+    /* ======================================
+       Absolute Colors
+       ====================================== */
+    --white: #ffffff;
+    --black: #000000;
+
+    /* ======================================
+       Yellow Shades
+       From the provided palette image
+       ====================================== */
+    --yellow-55: #ffd11a; /* 55 */
+    --yellow-60: #ffd633; /* 60 */
+    --yellow-70: #ffe068; /* 70 */
+    --yellow-80: #ffeb99; /* 80 */
+    --yellow-90: #fff5cc; /* 90 */
+    --yellow-95: #fffae5; /* 95 */
+    --yellow-97: #fffcf0; /* 97 */
+    --yellow-99: #fcfcfd; /* 99 (very close to white in the ref) */
+
+    /* ======================================
+       Dark Shades (greys for dark surfaces)
+       ====================================== */
+    --dark-08: #141414; /* 08 */
+    --dark-10: #1a1a1a; /* 10 */
+    --dark-15: #262626; /* 15 */
+    --dark-20: #333333; /* 20 */
+    --dark-25: #404040; /* 25 */
+    --dark-30: #4d4d4d; /* 30 */
+    --dark-35: #595959; /* 35 */
+    --dark-40: #666666; /* 40 */
+
+    /* ======================================
+       Grey Shades (text/background neutrals)
+       ====================================== */
+    --grey-50: #7e7e81; /* 50 */
+    --grey-60: #98989a; /* 60 */
+    --grey-70: #9b9b9b; /* 70 */
+    --grey-80: #c0c0cc; /* 80 */
+    --grey-90: #e4e4e7; /* 90 */
+    --grey-95: #f1f1f3; /* 95 */
+    --grey-97: #f7f7f9; /* 97 */
+    --grey-99: #fcfcfd; /* 99 */
   }
   .dark {
-    --background: 0 0% 3.9%;
+    /* Dark theme: dark greys for surfaces, yellow as primary */
+    --background: 0 0% 8%; /* #141414 (Dark 08) */
     --foreground: 0 0% 98%;
-    --card: 0 0% 3.9%;
+
+    --card: 0 0% 10%;
     --card-foreground: 0 0% 98%;
-    --popover: 0 0% 3.9%;
+
+    --popover: 0 0% 10%;
     --popover-foreground: 0 0% 98%;
-    --primary: 0 0% 98%;
-    --primary-foreground: 0 0% 9%;
-    --secondary: 0 0% 14.9%;
+
+    --primary: 48 100% 55%; /* Yellow 55 */
+    --primary-foreground: 0 0% 10%;
+
+    --secondary: 0 0% 20%; /* Dark 20 #333333 */
     --secondary-foreground: 0 0% 98%;
-    --muted: 0 0% 14.9%;
-    --muted-foreground: 0 0% 63.9%;
-    --accent: 0 0% 14.9%;
+
+    --muted: 0 0% 20%; /* subdued surfaces */
+    --muted-foreground: 0 0% 65%;
+
+    --accent: 0 0% 25%; /* Dark 25 #404040 */
     --accent-foreground: 0 0% 98%;
-    --destructive: 0 62.8% 30.6%;
+
+    --destructive: 0 63% 31%;
     --destructive-foreground: 0 0% 98%;
-    --border: 0 0% 14.9%;
-    --input: 0 0% 14.9%;
-    --ring: 0 0% 83.1%;
+
+    --border: 0 0% 25%; /* Dark 25 */
+    --input: 0 0% 25%;
+    --ring: 48 100% 55%; /* primary as focus ring */
+
+    /* charts keep dark variants */
     --chart-1: 220 70% 50%;
     --chart-2: 160 60% 45%;
     --chart-3: 30 80% 55%;
@@ -125,4 +225,96 @@
   body {
     @apply bg-background text-foreground;
   }
+}
+
+/* =====================================
+   Typography Utilities (from Figma)
+   Use with components in `components/ui/typography.tsx`
+   Fonts: Inter for headings/UI, Kumbh Sans for body text
+   Sizes chosen to match the design screenshot/code exports
+   - H1: 64px / 76px, -1.92 tracking, 700
+   - H2: 48px / 58px, -1.44 tracking, 700
+   - H3: 32px / 40px, -0.96 tracking, 600
+   - H4: 24px / 32px, -0.72 tracking, 600
+   - Title/Label sm: 20px / 30px, -0.6 tracking, 600
+   - Body lg: 20px / 30px, -0.6 tracking, 400
+   - Body md: 18px / 27px, -0.54 tracking, 400
+   - Small: 14px / 20px, -0.28 tracking, 500
+===================================== */
+@layer utilities {
+  /*
+    Responsive typography based on Figma.
+    Breakpoints:
+      - Mobile (base): < 1024px
+      - Laptop: 1024px - 1279px
+      - Desktop: >= 1280px
+    Fonts:
+      - Headings: Kumbh Sans, bold where specified
+      - Body: Inter/Kumbh per design with defined tracking
+  */
+
+  /* Base = Mobile */
+  .typo-h1 {
+    font-style: normal;
+    font-weight: 700;
+    line-height: 120%; /* 43.2px */
+    letter-spacing: -1.08px; /* ~-3% of size */
+  }
+
+  .typo-h2 {
+    font-size: 28px; /* mobile */
+    line-height: 125%; /* 35px */
+    letter-spacing: -0.84px;
+    font-weight: 700;
+  }
+
+  .typo-h3 {
+    font-size: 24px; /* mobile */
+    font-style: normal;
+    font-weight: 600;
+    line-height: 140%; /* 33.6px */
+    letter-spacing: -0.72px;
+  }
+
+  .typo-h4 {
+    font-size: 18px; /* mobile */
+    font-style: normal;
+    font-weight: 600;
+    line-height: 150%; /* 27px */
+    letter-spacing: -0.54px;
+  }
+
+  .typo-title-sm {
+    font-size: 16px; /* mobile */
+    line-height: 24px;
+    letter-spacing: -0.48px;
+    font-weight: 600;
+  }
+
+  .typo-body-lg {
+    font-size: 16px; /* mobile */
+    font-style: normal;
+    font-weight: 400;
+    line-height: 150%; /* 24px */
+    letter-spacing: -0.48px;
+  }
+
+  .typo-body-md {
+    font-size: 14px; /* mobile */
+    font-style: normal;
+    font-weight: 400;
+    line-height: 150%; /* 21px */
+    letter-spacing: -0.42px;
+  }
+
+  .typo-small {
+    color: var(--color-dark-40, #666);
+    font-size: 12px; /* mobile */
+    font-style: normal;
+    font-weight: 500;
+    line-height: 130%; /* 15.6px */
+    letter-spacing: -0.36px;
+  }
+
+
 }
